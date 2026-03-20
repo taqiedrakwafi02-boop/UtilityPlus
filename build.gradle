@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+}
+
+group = 'com.example.utilityplus'  // Change to your mod's group
+version = '1.0.0'     // Change to your mod's version
+archivesBaseName = 'utilityplus' // Change to your mod's name
+
+sourceCompatibility = '17' // Change to your desired Java version
+
+repositories {
+    mavenCentral()
+    maven { url 'https://files.minecraftforge.net/maven/' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.21.1-43.2.0'
+    // Add other dependencies here
+}
+
+jar {
+    // Configuration for the jar file
+    manifest {
+        attributes(
+            'Implementation-Title': archivesBaseName,
+            'Implementation-Version': version
+        )
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
